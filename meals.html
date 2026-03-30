@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack - Meals</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-layout">
+    <div class="sidebar">
+        <h2 class="logo">NutriTrack</h2>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="meals.html" class="nav-link active">Meals</a>
+            <a href="summary.html" class="nav-link">Summary</a>
+            <a href="goals.html" class="nav-link">Goals</a>
+            <a href="progress.html" class="nav-link">Progress</a>
+        </nav>
+        <button id="logoutBtn" class="btn-logout">Logout</button>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <h1>Log Your Meals</h1>
+        </header>
+
+        <section class="tabs-container">
+            <button class="tab-btn active" data-tab="breakfast">Breakfast</button>
+            <button class="tab-btn" data-tab="lunch">Lunch</button>
+            <button class="tab-btn" data-tab="dinner">Dinner</button>
+            <button class="tab-btn" data-tab="snacks">Snacks</button>
+        </section>
+
+        <div class="card meal-entry-card">
+            <h2>Add Food to <span id="currentMealName">Breakfast</span></h2>
+            
+            <div class="food-action-row">
+                <input type="text" id="foodSearch" placeholder="Search food (e.g. dosa, rice)">
+                <button id="cameraBtn" class="btn-secondary">Upload Image</button>
+                <button id="manualEntryBtn" class="btn-secondary">Manual Entry</button>
+            </div>
+
+            <!-- Image Upload Area -->
+            <div id="imageUploadArea" class="hidden mt-3 text-center upload-box">
+                <input type="file" id="realImageInput" accept="image/*" class="hidden">
+                <button id="chooseImageBtn" class="btn-secondary">Choose Image</button>
+                <div class="mt-2 text-center">
+                    <img id="imagePreview" class="hidden img-preview" alt="Food preview" />
+                </div>
+                <button id="aiDetectBtn" class="btn-primary mt-2 hidden">AI Detect Food</button>
+            </div>
+
+            <ul id="searchResults" class="search-results hidden"></ul>
+
+            <!-- Selection Area -->
+            <div id="foodSelectionArea" class="hidden mt-3">
+                <h3 id="selectedFoodName" class="text-primary-dark"></h3>
+                <div class="macros-preview row">
+                    <p>Cal: <span id="selCal" class="fw-bold text-dark">0</span></p>
+                    <p>P: <span id="selPro" class="fw-bold text-dark">0</span>g</p>
+                    <p>C: <span id="selCarb" class="fw-bold text-dark">0</span>g</p>
+                    <p>F: <span id="selFat" class="fw-bold text-dark">0</span>g</p>
+                </div>
+                <div class="form-group mt-2 mb-2">
+                    <label>Weight (g)</label>
+                    <input type="number" id="foodWeight" placeholder="e.g. 100">
+                </div>
+                <p id="dynamicCalcPreview" class="calc-preview text-muted mb-2"></p>
+                <button id="saveMealEntryBtn" class="btn-primary w-100">Add to <span id="saveMealText">Breakfast</span></button>
+            </div>
+
+            <!-- Manual Area -->
+            <div id="manualEntryArea" class="hidden mt-3 form-grid">
+                <input type="text" id="manualName" placeholder="Food Name">
+                <input type="number" id="manualCal" placeholder="Calories">
+                <input type="number" id="manualPro" placeholder="Protein (g)">
+                <input type="number" id="manualCarb" placeholder="Carbs (g)">
+                <input type="number" id="manualFat" placeholder="Fat (g)">
+                <button id="saveManualEntryBtn" class="btn-primary" style="grid-column: 1 / -1;">Add Custom Food</button>
+            </div>
+        </div>
+
+        <section class="card meal-list-card mt-3">
+            <h2>Current Log: <span id="logMealName">Breakfast</span></h2>
+            <ul id="currentMealList" class="meal-list">
+                <!-- Injected via JS -->
+            </ul>
+        </section>
+    </div>
+
+    <script src="data/foods.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

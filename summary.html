@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriTrack - Summary</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-layout">
+    <div class="sidebar">
+        <h2 class="logo">NutriTrack</h2>
+        <nav class="nav-menu">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="meals.html" class="nav-link">Meals</a>
+            <a href="summary.html" class="nav-link active">Summary</a>
+            <a href="goals.html" class="nav-link">Goals</a>
+            <a href="progress.html" class="nav-link">Progress</a>
+        </nav>
+        <button id="logoutBtn" class="btn-logout">Logout</button>
+    </div>
+
+    <div class="main-content">
+        <header class="top-header">
+            <h1>Daily Summary</h1>
+        </header>
+
+        <section class="summary-cards mt-3">
+            <div class="metric-card bg-primary-light">
+                <h3>Calories Consumed</h3>
+                <p id="sumConsumed" class="metric-value">0</p>
+                <span>kcal</span>
+            </div>
+            <div class="metric-card bg-secondary-light">
+                <h3>Calories Burned</h3>
+                <p id="sumBurned" class="metric-value">0</p>
+                <span>kcal</span>
+            </div>
+            <div class="metric-card bg-accent-light">
+                <h3>Remaining Calories</h3>
+                <p id="sumRemaining" class="metric-value">0</p>
+                <span>kcal</span>
+            </div>
+        </section>
+
+        <section class="macros-section card mt-3">
+            <h2>Macronutrients</h2>
+            <div class="macros-bars">
+                <div class="macro-item">
+                    <span>Protein</span>
+                    <span id="sumPro" class="fw-bold">0g</span>
+                </div>
+                <div class="macro-item">
+                    <span>Carbs</span>
+                    <span id="sumCarb" class="fw-bold">0g</span>
+                </div>
+                <div class="macro-item">
+                    <span>Fat</span>
+                    <span id="sumFat" class="fw-bold">0g</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="ai-suggestions card mt-3">
+            <h2>AI Health Suggestions</h2>
+            <ul id="aiSuggestionsList" class="suggestions-list">
+                <!-- Suggestions injected here -->
+            </ul>
+        </section>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
